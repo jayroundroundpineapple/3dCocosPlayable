@@ -49,10 +49,7 @@ export class Revive extends Component {
         if (Constants.MAX_SCORE < score){
             Constants.MAX_SCORE = score;
         }
-
         this.historyLabel.string = Constants.MAX_SCORE.toString();
-
-        // this.closeCb = closeCallback;
         this.countDownTime = 5;
         this.progressLabel.string = this.countDownTime + '';
         this.currentTime = 0;
@@ -72,34 +69,13 @@ export class Revive extends Component {
     onBtnSkipClick() {
         Constants.game.audioManager.playClip();
         this.isCountDowning = false;
-        // uiManager.instance.hideDialog('fight/revive');
-
-        // this.closeCb && this.closeCb();
         Constants.game.gameOver();
     }
 
     update(dt: number) {
-    // if (!this.isCountDowning) {
-    //         return;
-    //     }
-
-    //     this.currentTime += dt;
-
-    //     let spare = this.countDownTime - this.currentTime;
-    //     this.progressLabel.string = Math.ceil(spare) + '';
-    //     if (spare <= 0) {
-    //         spare = 0;
-
-    //         //触发倒计时结束
-    //         this.isCountDowning = false;
-    //         // this.onBtnSkipClick();
-    //     }
-
-    //     let percent = spare / this.countDownTime; // 展示百分比
-    //     this.spCountDown.fillRange = percent;
+        
     }
     private cashOut() {
-        // AudioSource.prototype.playOneShot(RESSpriteFrame.instance.clickAudioClip,1)
         Constants.auidoManager.audioComp.playOneShot(RESSpriteFrame.instance.clickAudioClip,1)
         PlayerAdSdk.gameEnd();
         PlayerAdSdk.jumpStore();
